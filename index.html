@@ -21,8 +21,8 @@
 
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="theme-color" content="#181b1d" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f5f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f8f5" media="(prefers-color-scheme: light)">
 
 <!-- 初回検索は API へ接続するので、その分の接続確立を先に済ませておく -->
 <link rel="preconnect" href="https://kabu-shinyo-checker.vercel.app" crossorigin>
@@ -75,21 +75,21 @@
      頼らないよう ▲▼ を必ず添える。 */
   :root {
     color-scheme: light;
-    --plane:      #f5f4ee;   /* ページ地 */
-    --surface:    #fffef9;   /* カード面 */
-    --surface-2:  #eae9e2;   /* 一段沈めた面 */
+    --plane:      #f7f8f5;   /* ページ地 */
+    --surface:    #ffffff;   /* カード面 */
+    --surface-2:  #eef1f6;   /* 一段沈めた面 */
     --text:       #17171a;
     --text-2:     #4d4b45;
     --muted:      #686459;
     --grid:       #e2dccd;
     --axis:       #92968c;
     --line:       rgba(23, 23, 26, .11);
-    --line-solid: #cdcfc7;
-    --accent:     #9b431e;
+    --line-solid: #d9dfe7;
+    --accent:     #2b622f;
     --accent-ink: #ffffff;
-    --accent-soft:#f8e4d5;
-    --accent-badge:#843917;
-    --accent-strong:#94401c;
+    --accent-soft:#e2f0d9;
+    --accent-badge:#26582a;
+    --accent-strong:#285d2c;
     --up-ink:     #bb2d2d;
     --down-ink:   #006b3d;
     --up:         #c7362f;
@@ -115,21 +115,21 @@
   @media (prefers-color-scheme: dark) {
     :root:where([data-theme="auto"]) {
       color-scheme: dark;
-      --plane:      #181b1d;
-      --surface:    #1e2224;
-      --surface-2:  #25292b;
-      --text:       #f4f1e8;
+      --plane:      #101210;
+      --surface:    #1b1e1b;
+      --surface-2:  #252a26;
+      --text:       #f4f7f0;
       --text-2:     #c6c5bd;
       --muted:      #b0b6b5;
-      --grid:       #373c3e;
-      --axis:       #62696b;
+      --grid:       #363c36;
+      --axis:       #5e685e;
       --line:       rgba(244, 241, 232, .10);
-      --line-solid: #373c3e;
-      --accent:     #f6a573;
+      --line-solid: #363c36;
+      --accent:     #b9f077;
       --accent-ink: #15110a;
       --accent-soft:#2a2418;
       --accent-badge:#e3c283;
-      --accent-strong:#f6a573;
+      --accent-strong:#b9f077;
       --up-ink:     #f07d78;
       --down-ink:   #4cc38a;
       --up:         #f07d78;
@@ -151,21 +151,21 @@
   /* 明示的にダークを選んだとき (OS 設定より優先) */
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --plane:      #181b1d;
-    --surface:    #1e2224;
-    --surface-2:  #25292b;
-    --text:       #f4f1e8;
+    --plane:      #101210;
+    --surface:    #1b1e1b;
+    --surface-2:  #252a26;
+    --text:       #f4f7f0;
     --text-2:     #c6c5bd;
     --muted:      #b0b6b5;
-    --grid:       #373c3e;
-    --axis:       #62696b;
+    --grid:       #363c36;
+    --axis:       #5e685e;
     --line:       rgba(244, 241, 232, .10);
-    --line-solid: #373c3e;
-    --accent:     #f6a573;
+    --line-solid: #363c36;
+    --accent:     #b9f077;
     --accent-ink: #15110a;
     --accent-soft:#2a2418;
     --accent-badge:#e3c283;
-    --accent-strong:#f6a573;
+    --accent-strong:#b9f077;
     --up-ink:     #f07d78;
     --down-ink:   #4cc38a;
     --up:         #f07d78;
@@ -263,22 +263,36 @@
 
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px 40px; }
 
-  .hero {
-    display: grid; grid-template-columns: 1fr 1.05fr; align-items: center;
-    gap: clamp(26px, 5vw, 72px); padding: clamp(42px, 6vw, 88px) 0;
-  }
-  .hero > div { min-width: 0; }
-  .hero h1 { margin: 0; font-size: clamp(36px, 4.6vw, 60px); letter-spacing: -.045em; line-height: 1.26; }
-  .hero h1 span { display: block; }
-  .herolead { margin: 18px 0 24px; color: var(--text-2); font-size: 15px; max-width: 29em; line-height: 1.9; }
-  .searchbox { display: flex; min-height: 50px; padding: 3px; border: 1px solid var(--axis); border-radius: 4px; background: var(--surface); }
+  .hero { padding: 28px 0 18px; }
+  .hero > div:first-child { display: flex; gap: 20px; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+  .hero h1 { font-size: clamp(21px, 3vw, 30px); letter-spacing: -.02em; }
+  .hero .searchbox { width: min(100%, 350px); }
+  .market-grid { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); align-items: stretch; gap: 18px; }
+  .featured { background: linear-gradient(135deg,#354f38 0%,#233428 67%,#202c24 100%); color: #f5faf0; border-radius: 16px; padding: clamp(18px, 3vw, 32px); }
+  .featured-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+  .featured h2 { font-size: 22px; letter-spacing: .02em; }
+  .market-code, .featured-label, .feature-plot text { color: #deeadb; }
+  .market-code { font: 12px var(--mono); margin-bottom: 3px; }
+  .featured-head a { color: #fff; text-decoration: none; font-size: 12px; padding: 7px 14px; border: 1px solid #70856e; border-radius: 20px; }
+  .featured-head a:hover { background: #374d3b; }
+  .featured-value { display: flex; align-items: baseline; gap: 7px; margin-top: 12px; font: 500 clamp(46px, 5vw, 65px)/1.12 Arial,sans-serif; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+  .featured-value small { font: 16px system-ui; }
+  .featured-label { display: flex; gap: 12px; align-items: baseline; font-size: 13px; }
+  .featured-label span { font: 11px var(--mono); }
+  .feature-plot { margin-top: 16px; aspect-ratio: 520 / 185; font-size: 13px; }
+  .feature-plot svg { display: block; width: 100%; }
+  .feature-plot text { fill: currentColor; font: 12px var(--mono); }
+  .plot-grid { fill: none; stroke: #526956; stroke-width: 1; }
+  .plot-line { fill: none; stroke: #e1ff87; stroke-width: 3; stroke-linejoin: round; }
+  .feature-plot circle { color: #e1ff87; }
+  .searchbox { display: flex; min-height: 50px; padding: 3px; border: 1px solid var(--line-solid); border-radius: 28px; background: var(--surface-2); }
   .searchbox:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
   .searchbox input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 8px 12px; color: var(--text); font: inherit; font-size: 16px; background: transparent; }
   .searchbox input::placeholder { color: var(--muted); }
-  .searchbox button { padding: 8px 19px; border: 0; border-radius: 2px; font: inherit; font-weight: bold; cursor: pointer; background: var(--accent-strong); color: var(--accent-ink); }
+  .searchbox button { padding: 8px 21px; border: 0; border-radius: 24px; font: inherit; font-weight: bold; cursor: pointer; background: var(--accent-strong); color: var(--accent-ink); }
   .searchbox button:hover { filter: brightness(1.12); }
   .hint { color: var(--muted); font-size: 12px; margin-top: 12px; }
-  .board { border-top: 3px solid var(--accent); }
+  .board { padding: 8px 18px 0; border: 1px solid var(--line-solid); border-radius: 16px; background: var(--surface); }
   .board h2 { font-size: 18px; margin: 14px 0 10px; }
   .board-labels, .board-row { display: grid; grid-template-columns: minmax(0,1fr) 90px 77px 13px; gap: 10px; align-items: center; }
   .board-labels { color: var(--muted); font-size: 11px; padding: 0 4px 7px; border-bottom: 1px solid var(--axis); }
@@ -298,11 +312,17 @@
   .reading dl { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; padding: 8px 0 22px; }
   .reading dt { font-weight: 650; }
   .reading dd { font-size: 13px; margin-top: 5px; color: var(--text-2); }
+  .is-active .hero .searchbox { width: 100%; }
+  .is-active .hero > div:first-child { margin: 0; }
   .is-active .hero { display: block; padding: 24px 0 0; }
-  .is-active :is(.hero h1, .herolead, .board, .reading) { display: none; }
+  .is-active :is(.hero h1, .market-grid, .reading) { display: none; }
   @media (max-width: 760px) {
-    .hero { grid-template-columns: minmax(0,1fr); gap: 32px; padding: 30px 0; }
-    .hero h1 span { display: inline; }
+    .market-grid { grid-template-columns: minmax(0,1fr); }
+    .hero > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .feature-plot text { font-size: 16px; }
+    .hero .searchbox { width: 100%; }
+    .featured { padding: 18px; }
+
     .reading dl { grid-template-columns: 1fr; gap: 15px; }
     .board-labels, .board-row { grid-template-columns: minmax(0,1fr) 78px 63px 10px; gap: 6px; }
   }
@@ -704,8 +724,11 @@
   }
   .modal .close:hover { color: var(--text); }
   .topbar { border-radius: 0; }
+  .board-row:last-child { border-bottom: 0; }
+  .board-row:hover .board-name { text-decoration: underline; text-underline-offset: 3px; }
   .themetoggle, .themetoggle button, .acctbtn { border-radius: 3px; }
-  .brand .bname { font-family: inherit; }
+  .brand .bname { font-family: inherit; font-size: 19px; }
+  .brand .mark rect { fill: var(--accent); }
   .brand .bsub { letter-spacing: .04em; }
   .tile .value, .quote-price { font-variant-numeric: tabular-nums; }
   .tiles { gap: 0; border-block: 1px solid var(--axis); }
@@ -762,17 +785,24 @@
 
   <div class="hero">
     <div>
-      <h1>銘柄の信用残を<span>調べる</span></h1>
-      <p class="herolead">買い残と売り残は、前の週からどう動いたか。銘柄ごとの信用倍率を、株価と一緒にたどれます。</p>
+      <h1>信用残・信用倍率</h1>
       <form class="searchbox" id="searchForm" role="search">
         <label class="visually-hidden" for="searchInput">銘柄コードまたは銘柄名</label>
         <input id="searchInput" type="search" name="q" enterkeyhint="search" placeholder="銘柄コード・銘柄名" autocomplete="off" autocapitalize="off" spellcheck="false">
         <button type="submit">検索</button>
       </form>
-      <p class="hint" id="searchHint">信用残は週次更新（毎週第2営業日ごろ）</p>
     </div>
+    <div class="market-grid">
+      <section class="featured" aria-labelledby="featuredName">
+        <div class="featured-head"><div><p class="market-code">7203</p><h2 id="featuredName">トヨタ自動車</h2></div>
+          <a href="?code=7203" aria-label="トヨタ自動車の詳細を見る">銘柄詳細 ↗</a>
+        </div>
+        <p class="featured-value"><span id="featureRatio">—</span><small>倍</small></p>
+        <p class="featured-label">信用倍率 <span id="featureDate"></span></p>
+        <div id="featurePlot" class="feature-plot" aria-label="信用倍率の週次推移"><p class="plot-status">週次データを読み込み中…</p></div>
+      </section>
     <section class="board" aria-labelledby="boardTitle">
-      <h2 id="boardTitle">主要銘柄の信用倍率</h2>
+      <h2 id="boardTitle">銘柄一覧</h2>
       <div class="board-labels" aria-hidden="true"><span>銘柄 / コード・基準日</span><span>信用倍率</span><span>直近8週</span></div>
       <div id="quickPicks">
         <button type="button" class="board-row" data-code="7203">
@@ -796,8 +826,10 @@
           <span class="board-value">—</span><span class="board-trend" aria-hidden="true">—</span><span class="board-arrow" aria-hidden="true">›</span>
         </button>
       </div>
-      <p class="hint">銘柄を選ぶと週次の明細が開きます。</p>
+
     </section>
+    </div>
+    <p class="hint" id="searchHint">信用残は週次更新（毎週第2営業日ごろ）</p>
   </div>
 
   <details class="reading">
@@ -2058,13 +2090,44 @@ $("quickPicks").addEventListener("click", (ev) => {
 });
 
 // 保存済みの週次データを表示する。欠測週では線を切る。
+function renderFeaturedChart(rows) {
+  const latest = rows[0];
+  $("featureRatio").textContent = Number.isFinite(latest.ratio) ? latest.ratio.toFixed(2) : "—";
+  $("featureDate").textContent = latest.date + " 時点";
+  const series = rows.slice(0, 26).reverse();
+  const values = series.map(row => row.ratio).filter(Number.isFinite);
+  if (series.length < 2 || !values.length) {
+    $("featurePlot").textContent = "推移を表示するためのデータが足りません。";
+    return;
+  }
+
+  const ceiling = Math.max(1, Math.ceil(Math.max(...values) / 2) * 2);
+  const left = 38, right = 510, top = 12, bottom = 157;
+  const y = value => bottom - value / ceiling * (bottom - top);
+  const x = i => left + i / (series.length - 1) * (right - left);
+  const path = series.map((row, i) => {
+    if (!Number.isFinite(row.ratio)) return "";
+    const op = i && Number.isFinite(series[i - 1].ratio) ? "L" : "M";
+    return op + x(i) + " " + y(row.ratio);
+  }).join(" ");
+  const grid = [ceiling, ceiling / 2, 0].map(tick =>
+    `<path class="plot-grid" d="M ${left} ${y(tick)} H ${right}"/><text x="0" y="${y(tick) + 4}">${tick}倍</text>`
+  ).join("");
+  const lastPoint = Number.isFinite(latest.ratio)
+    ? `<circle cx="${right}" cy="${y(latest.ratio)}" r="4" fill="currentColor"/>` : "";
+  $("featurePlot").innerHTML = `<svg viewBox="0 0 520 185" role="img" aria-label="トヨタ自動車の信用倍率、直近${series.length}週">
+    ${grid}<path class="plot-line" d="${path}"/>${lastPoint}
+    <text x="${left}" y="182">${esc(series[0].date)}</text><text x="${right}" y="182" text-anchor="end">${esc(latest.date)}</text></svg>`;
+}
+
 async function fillBoardRow(button) {
   const code = button.dataset.code;
   const response = await fetch("./data/" + encodeURIComponent(code) + ".json");
-  if (!response.ok) return;
+  if (!response.ok) throw new Error("週次データを取得できませんでした");
   const { rows } = await response.json();
-  if (!Array.isArray(rows) || !rows.length) return;
+  if (!Array.isArray(rows) || !rows.length) throw new Error("週次データがありません");
   const latest = rows[0];
+  if (code === "7203") renderFeaturedChart(rows);
   const value = button.querySelector(".board-value");
   if (Number.isFinite(latest.ratio)) {
     value.textContent = latest.ratio.toFixed(2);
@@ -2113,7 +2176,9 @@ if (initCode && /^[0-9][0-9A-Za-z]{3,4}$/.test(initCode.trim())) {
   loadMargin(c);
 } else {
   document.querySelectorAll(".board-row").forEach(button => {
-    fillBoardRow(button).catch(() => {}); // スナップショットがなくても詳細は開ける
+    fillBoardRow(button).catch(() => {
+      if (button.dataset.code === "7203") $("featurePlot").textContent = "週次データを取得できませんでした。";
+    });
   });
   if (!USE_API) {
     // API が無い環境では、保存済みの銘柄を最初から一覧表示しておく
