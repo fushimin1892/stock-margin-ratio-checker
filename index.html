@@ -21,8 +21,8 @@
 
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f7f8f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f0e6" media="(prefers-color-scheme: light)">
 
 <!-- 初回検索は API へ接続するので、その分の接続確立を先に済ませておく -->
 <link rel="preconnect" href="https://kabu-shinyo-checker.vercel.app" crossorigin>
@@ -70,26 +70,26 @@
 </script>
 <style>
   /* ---- 配色 ----
-     墨色の地に銅色を差す。系列色(青/橙/アクア)と増減色は意味を持つので
+     深い紺の地に金色を1色だけ差す。系列色(青/橙/アクア)と増減色は意味を持つので
      差し色と分ける。増減は国内慣習に合わせて「増加=赤・減少=緑」で、色だけに
      頼らないよう ▲▼ を必ず添える。 */
   :root {
     color-scheme: light;
-    --plane:      #f7f8f5;   /* ページ地 */
-    --surface:    #ffffff;   /* カード面 */
-    --surface-2:  #eef1f6;   /* 一段沈めた面 */
+    --plane:      #f4f0e6;   /* ページ地 */
+    --surface:    #fcfaf4;   /* カード面 */
+    --surface-2:  #efeadd;   /* 一段沈めた面 */
     --text:       #17171a;
     --text-2:     #4d4b45;
     --muted:      #686459;
     --grid:       #e2dccd;
-    --axis:       #92968c;
+    --axis:       #c5bea9;
     --line:       rgba(23, 23, 26, .11);
-    --line-solid: #d9dfe7;
-    --accent:     #2b622f;
+    --line-solid: #e0d9c8;
+    --accent:     #8a6118;
     --accent-ink: #ffffff;
-    --accent-soft:#e2f0d9;
-    --accent-badge:#26582a;
-    --accent-strong:#285d2c;
+    --accent-soft:#f2e8d0;
+    --accent-badge:#70500f;
+    --accent-strong:#80590f;
     --up-ink:     #bb2d2d;
     --down-ink:   #006b3d;
     --up:         #c7362f;
@@ -99,13 +99,13 @@
     --series-buy:   #2a78d6;
     --series-sell:  #d9592a;
     --series-price: #149a6c;
-    --shadow: none;
-
-
-
-
-
-
+    --shadow: 0 1px 1px rgba(60,50,20,.05), 0 14px 34px rgba(60,50,20,.07);
+    --glass:      rgba(252, 250, 244, .66);
+    --glass-line: rgba(23, 23, 26, .10);
+    --glass-shine:rgba(255, 255, 255, .75);
+    --mesh-a:     rgba(201, 158, 74, .20);
+    --mesh-b:     rgba(42, 120, 214, .08);
+    --mesh-c:     rgba(20, 154, 108, .07);
     --card: var(--surface);   /* グラフ描画が参照 */
     --radius: 4px;
     --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "Times New Roman", serif;
@@ -115,21 +115,21 @@
   @media (prefers-color-scheme: dark) {
     :root:where([data-theme="auto"]) {
       color-scheme: dark;
-      --plane:      #101210;
-      --surface:    #1b1e1b;
-      --surface-2:  #252a26;
-      --text:       #f4f7f0;
+      --plane:      #0a0d14;
+      --surface:    #131823;
+      --surface-2:  #0e121b;
+      --text:       #f4f1e8;
       --text-2:     #c6c5bd;
-      --muted:      #b0b6b5;
-      --grid:       #363c36;
-      --axis:       #5e685e;
+      --muted:      #99a0ad;
+      --grid:       #262c39;
+      --axis:       #3a4150;
       --line:       rgba(244, 241, 232, .10);
-      --line-solid: #363c36;
-      --accent:     #b9f077;
+      --line-solid: #262c39;
+      --accent:     #d9b26a;
       --accent-ink: #15110a;
       --accent-soft:#2a2418;
       --accent-badge:#e3c283;
-      --accent-strong:#b9f077;
+      --accent-strong:#d9b26a;
       --up-ink:     #f07d78;
       --down-ink:   #4cc38a;
       --up:         #f07d78;
@@ -139,33 +139,33 @@
       --series-buy:   #5b9bea;
       --series-sell:  #e2703a;
       --series-price: #3cbf94;
-      --shadow: none;
-
-
-
-
-
-
+      --shadow: 0 1px 1px rgba(0,0,0,.3), 0 14px 36px rgba(0,0,0,.28);
+      --glass:      rgba(25, 31, 44, .62);
+      --glass-line: rgba(244, 241, 232, .14);
+      --glass-shine:rgba(255, 255, 255, .10);
+      --mesh-a:     rgba(217, 178, 106, .13);
+      --mesh-b:     rgba(91, 155, 234, .12);
+      --mesh-c:     rgba(60, 191, 148, .06);
     }
   }
   /* 明示的にダークを選んだとき (OS 設定より優先) */
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --plane:      #101210;
-    --surface:    #1b1e1b;
-    --surface-2:  #252a26;
-    --text:       #f4f7f0;
+    --plane:      #0a0d14;
+    --surface:    #131823;
+    --surface-2:  #0e121b;
+    --text:       #f4f1e8;
     --text-2:     #c6c5bd;
-    --muted:      #b0b6b5;
-    --grid:       #363c36;
-    --axis:       #5e685e;
+    --muted:      #99a0ad;
+    --grid:       #262c39;
+    --axis:       #3a4150;
     --line:       rgba(244, 241, 232, .10);
-    --line-solid: #363c36;
-    --accent:     #b9f077;
+    --line-solid: #262c39;
+    --accent:     #d9b26a;
     --accent-ink: #15110a;
     --accent-soft:#2a2418;
     --accent-badge:#e3c283;
-    --accent-strong:#b9f077;
+    --accent-strong:#d9b26a;
     --up-ink:     #f07d78;
     --down-ink:   #4cc38a;
     --up:         #f07d78;
@@ -175,13 +175,13 @@
     --series-buy:   #5b9bea;
     --series-sell:  #e2703a;
     --series-price: #3cbf94;
-    --shadow: none;
-
-
-
-
-
-
+    --shadow: 0 1px 1px rgba(0,0,0,.3), 0 14px 36px rgba(0,0,0,.28);
+    --glass:      rgba(25, 31, 44, .62);
+    --glass-line: rgba(244, 241, 232, .14);
+    --glass-shine:rgba(255, 255, 255, .10);
+    --mesh-a:     rgba(217, 178, 106, .13);
+    --mesh-b:     rgba(91, 155, 234, .12);
+    --mesh-c:     rgba(60, 191, 148, .06);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -194,6 +194,14 @@
     line-height: 1.6;
     min-height: 100vh;
     font-feature-settings: "palt" 1;
+  }
+  /* 背景の淡い光。文字の下で邪魔をしないよう、彩度を抑えて固定する */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(52vw 42vw at 84% -6%, var(--mesh-a), transparent 70%),
+      radial-gradient(46vw 38vw at 4% 16%, var(--mesh-b), transparent 70%),
+      radial-gradient(60vw 42vw at 54% 108%, var(--mesh-c), transparent 70%);
   }
   a { color: var(--accent-strong); }
 
@@ -221,10 +229,25 @@
     }
   }
 
+  /* ---- 上部バー (浮いたガラス) ---- */
   .topbar {
-    position: relative; z-index: 20; display: flex; align-items: center; gap: 12px;
-    max-width: 1040px; margin: 0 auto; padding: 14px 16px;
-    border-bottom: 1px solid var(--line-solid);
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; gap: 12px;
+    width: min(1040px, calc(100% - 24px)); margin: 0 auto;
+    padding: 12px 16px;
+    border-radius: 3px;
+    /* 不透明の地色を先に置く。backdrop-filter 非対応でも文字が読める */
+    background: var(--surface);
+    border: 0; border-bottom: 1px solid var(--glass-line);
+    box-shadow: none;
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .topbar {
+      background: var(--glass);
+      -webkit-backdrop-filter: saturate(150%) blur(18px);
+      backdrop-filter: saturate(150%) blur(18px);
+      box-shadow: none;
+    }
   }
   .brand {
     display: flex; align-items: center; gap: 9px; min-width: 0;
@@ -245,12 +268,12 @@
     margin-left: auto; display: flex; gap: 2px; flex: none;
     background: var(--surface-2);
     border: 1px solid var(--line);
-    border-radius: 999px; padding: 2px;
+    border-radius: 3px; padding: 2px;
   }
   .themetoggle button {
     appearance: none; border: none; background: transparent;
     color: var(--muted); font: inherit; font-size: 12px; font-weight: 600;
-    padding: 4px 11px; border-radius: 999px; cursor: pointer;
+    padding: 4px 11px; border-radius: 3px; cursor: pointer;
     display: flex; align-items: center; gap: 4px; line-height: 1.5;
     white-space: nowrap;   /* 幅が足りないとき「ラ / イ / ト」と縦積みになるのを防ぐ */
   }
@@ -263,69 +286,131 @@
 
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px 40px; }
 
-  .hero { padding: 28px 0 18px; }
-  .hero > div:first-child { display: flex; gap: 20px; justify-content: space-between; align-items: center; margin-bottom: 22px; }
-  .hero h1 { font-size: clamp(21px, 3vw, 30px); letter-spacing: -.02em; }
-  .hero .searchbox { width: min(100%, 350px); }
-  .market-grid { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); align-items: stretch; gap: 18px; }
-  .featured { background: linear-gradient(135deg,#354f38 0%,#233428 67%,#202c24 100%); color: #f5faf0; border-radius: 16px; padding: clamp(18px, 3vw, 32px); }
-  .featured-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
-  .featured h2 { font-size: 22px; letter-spacing: .02em; }
-  .market-code, .featured-label, .feature-plot text { color: #deeadb; }
-  .market-code { font: 12px var(--mono); margin-bottom: 3px; }
-  .featured-head a { color: #fff; text-decoration: none; font-size: 12px; padding: 7px 14px; border: 1px solid #70856e; border-radius: 20px; }
-  .featured-head a:hover { background: #374d3b; }
-  .featured-value { display: flex; align-items: baseline; gap: 7px; margin-top: 12px; font: 500 clamp(46px, 5vw, 65px)/1.12 Arial,sans-serif; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
-  .featured-value small { font: 16px system-ui; }
-  .featured-label { display: flex; gap: 12px; align-items: baseline; font-size: 13px; }
-  .featured-label span { font: 11px var(--mono); }
-  .feature-plot { margin-top: 16px; aspect-ratio: 520 / 185; font-size: 13px; }
-  .feature-plot svg { display: block; width: 100%; }
-  .feature-plot text { fill: currentColor; font: 12px var(--mono); }
-  .plot-grid { fill: none; stroke: #526956; stroke-width: 1; }
-  .plot-line { fill: none; stroke: #e1ff87; stroke-width: 3; stroke-linejoin: round; }
-  .feature-plot circle { color: #e1ff87; }
-  .searchbox { display: flex; min-height: 50px; padding: 3px; border: 1px solid var(--line-solid); border-radius: 28px; background: var(--surface-2); }
-  .searchbox:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .searchbox input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 8px 12px; color: var(--text); font: inherit; font-size: 16px; background: transparent; }
-  .searchbox input::placeholder { color: var(--muted); }
-  .searchbox button { padding: 8px 21px; border: 0; border-radius: 24px; font: inherit; font-weight: bold; cursor: pointer; background: var(--accent-strong); color: var(--accent-ink); }
-  .searchbox button:hover { filter: brightness(1.12); }
-  .hint { color: var(--muted); font-size: 12px; margin-top: 12px; }
-  .board { padding: 8px 18px 0; border: 1px solid var(--line-solid); border-radius: 16px; background: var(--surface); }
-  .board h2 { font-size: 18px; margin: 14px 0 10px; }
-  .board-labels, .board-row { display: grid; grid-template-columns: minmax(0,1fr) 90px 77px 13px; gap: 10px; align-items: center; }
-  .board-labels { color: var(--muted); font-size: 11px; padding: 0 4px 7px; border-bottom: 1px solid var(--axis); }
-  .board-labels span:nth-child(n+2) { text-align: right; }
-  .board-row { appearance: none; width: 100%; padding: 8px 4px; text-align: left; color: var(--text); background: none; cursor: pointer; border: 0; border-bottom: 1px solid var(--line-solid); font: inherit; }
-  .board-row:hover { background: var(--surface-2); }
-  .board-name { display: block; font-size: 14px; font-weight: 650; }
-  .board-code, .board-value { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-  .board-code { display: block; color: var(--muted); font-size: 11px; }
-  .board-value { display: block; text-align: right; white-space: nowrap; font-size: 18px; }
-  .board-value small { font: 11px system-ui; color: var(--muted); }
-  .board-trend { text-align: right; color: var(--accent); font-size: 12px; }
-  .board-trend svg { display: block; width: 100%; height: 28px; }
-  .board-arrow { color: var(--muted); }
-  .reading { border-block: 1px solid var(--line-solid); }
-  .reading summary { font-weight: 650; cursor: pointer; padding: 15px 0; }
-  .reading dl { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; padding: 8px 0 22px; }
-  .reading dt { font-weight: 650; }
-  .reading dd { font-size: 13px; margin-top: 5px; color: var(--text-2); }
-  .is-active .hero .searchbox { width: 100%; }
-  .is-active .hero > div:first-child { margin: 0; }
-  .is-active .hero { display: block; padding: 24px 0 0; }
-  .is-active :is(.hero h1, .market-grid, .reading) { display: none; }
-  @media (max-width: 760px) {
-    .market-grid { grid-template-columns: minmax(0,1fr); }
-    .hero > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .feature-plot text { font-size: 16px; }
-    .hero .searchbox { width: 100%; }
-    .featured { padding: 18px; }
-
-    .reading dl { grid-template-columns: 1fr; gap: 15px; }
-    .board-labels, .board-row { grid-template-columns: minmax(0,1fr) 78px 63px 10px; gap: 6px; }
+  /* ---- ヒーロー ---- */
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, .86fr);
+    align-items: center; gap: 24px;
+    padding: clamp(40px, 5.4vw, 78px) 0 40px;
   }
+  .eyebrow {
+    font-family: var(--mono); font-size: 11px; font-weight: 600;
+    letter-spacing: .16em; color: var(--accent-badge); text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 600;
+    font-size: clamp(35px, 5.4vw, 68px); line-height: 1.2; letter-spacing: -.035em;
+    margin-top: 14px; text-wrap: balance;
+  }
+  .hero .herolead,
+  .feature p,
+  .footnote { word-break: auto-phrase; }   /* 非対応のブラウザでは通常の改行になる */
+  .hero .herolead { color: var(--text-2); font-size: 15px; margin-top: 20px; max-width: 29em; line-height: 1.9; }
+
+  /* 3系列の色を使った立体のシンボル */
+  .prisms { display: grid; place-items: center; margin: 0; }
+  .prisms img { display: block; width: 100%; max-width: 410px; height: auto; aspect-ratio: 1; object-fit: contain; }
+
+  /* ---- 検索 ---- */
+  .searchbox {
+    display: flex; gap: 8px; margin-top: 26px; max-width: 620px;
+    background: var(--surface);
+    border: 1px solid var(--glass-line);
+    border-radius: 3px; padding: 5px;
+    box-shadow: var(--shadow);
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .searchbox {
+      background: var(--glass);
+      -webkit-backdrop-filter: saturate(150%) blur(18px);
+      backdrop-filter: saturate(150%) blur(18px);
+      box-shadow: var(--shadow), inset 0 1px 0 var(--glass-shine);
+    }
+  }
+  .searchbox:focus-within { border-color: var(--accent); outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+  .search-icon { flex: none; align-self: center; margin-left: 12px; color: var(--muted); }
+  .searchbox input[type="search"] { padding-left: 4px; }
+  .searchbox input {
+    flex: 1; min-width: 0;
+    border: none; outline: none; background: transparent;
+    color: var(--text); font: inherit; font-size: 16px; padding: 8px 8px 8px 18px;
+  }
+  .searchbox input::placeholder { color: var(--muted); }
+  .searchbox button {
+    border: none; background: var(--accent-strong); color: var(--accent-ink);
+    font: inherit; font-size: 14px; font-weight: 700;
+    padding: 10px 26px; border-radius: 3px; cursor: pointer;
+    transition: filter .15s ease, transform .15s ease;
+  }
+  .searchbox button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .hint { color: var(--muted); font-size: 12px; margin: 10px 4px 0; }
+
+  /* 例の銘柄。押すとそのまま開く */
+  .quickpicks { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 18px; }
+  .quicklabel { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-right: 3px; }
+  .quickpicks button {
+    appearance: none; font: inherit; font-size: 12.5px; font-weight: 600;
+    color: var(--text-2); background: transparent; cursor: pointer;
+    border: 0; border-bottom: 1px solid var(--axis); border-radius: 0;
+    padding: 5px 6px; min-height: 32px;
+    transition: border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .quickpicks button:hover { border-color: var(--accent); color: var(--text); background: var(--accent-soft); }
+
+  /* 読めることの紹介。銘柄を開くと消える */
+  .features {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+    margin: 20px 0 8px;
+  }
+  .feature {
+    background: var(--surface); border: 1px solid var(--line-solid);
+    border-radius: 3px; padding: 22px 24px; box-shadow: none;
+  }
+
+  .feature h2::before { content: ""; display: inline-block; vertical-align: .25em; width: 14px; height: 2px; margin-right: 9px; background: var(--accent); }
+  .feature h2 { font-family: var(--serif); font-size: 21px; font-weight: 650; }
+  .feature p { color: var(--text-2); font-size: 13px; margin-top: 7px; line-height: 1.7; }
+
+  /* 検索を始めたら、ヒーローを畳んで結果を主役にする */
+  .is-active .hero { display: block; padding: 28px 0 0; }
+  .is-active .hero .eyebrow,
+  .is-active .hero h1,
+  .is-active .hero .herolead,
+  .is-active .prisms,
+  .is-active .quickpicks,
+  .is-active .features { display: none; }
+  .is-active .searchbox { margin-top: 0; max-width: none; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: minmax(0, 1fr); padding: 40px 0 26px; gap: 8px; }
+    .hero:not(.is-active .hero) {
+      grid-template-columns: minmax(0, 1fr) minmax(94px, 30%); gap: 0 4px;
+      align-items: center;
+    }
+    .hero > div:first-child { display: contents; }
+    .hero .eyebrow { grid-area: 1 / 1; align-self: end; }
+    .hero h1 { grid-area: 2 / 1; }
+    .hero .prisms { grid-area: 1 / 2 / 3; align-self: center; }
+    .hero :is(.herolead, .searchbox, .quickpicks, .hint) { grid-column: 1 / -1; }
+    .is-active .prisms { display: none; }
+    .features { grid-template-columns: minmax(0, 1fr); gap: 0; border-block: 1px solid var(--line-solid); }
+    .feature { background: transparent; border: 0; padding: 15px 2px; border-radius: 0; }
+    .feature + .feature { border-top: 1px solid var(--line); }
+    .feature h2 { font-size: 18px; }
+    .feature p { margin-top: 4px; }
+    .quickpicks { gap: 6px; }
+    .hero .herolead { margin-top: 14px; }
+    .hero h1 { font-size: clamp(30px, 6.8vw, 47px); }
+    .hero .searchbox { margin-top: 18px; }
+    .searchbox button { padding: 10px 18px; }
+    .searchbox input { padding-left: 12px; }
+  }
+
+  /* スクロールで順に現れる。JS が .reveal を付けるので、JS 無しでも内容は見える */
+  .reveal {
+    opacity: 0; transform: translateY(14px);
+    transition: opacity .55s ease var(--d, 0ms), transform .55s cubic-bezier(.2,.7,.2,1) var(--d, 0ms);
+  }
+  .reveal.in { opacity: 1; transform: none; }
 
   /* ---- 状態表示 ---- */
   .status { margin: 22px 0; text-align: center; color: var(--text-2); font-size: 14px; }
@@ -391,6 +476,15 @@
     border-radius: var(--radius); padding: 22px 24px; margin-bottom: 14px;
     box-shadow: var(--shadow);
   }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .quote {
+      background: var(--glass);
+      -webkit-backdrop-filter: saturate(150%) blur(18px);
+      backdrop-filter: saturate(150%) blur(18px);
+      border-color: var(--glass-line);
+      box-shadow: var(--shadow), inset 0 1px 0 var(--glass-shine);
+    }
+  }
   .quote-main { flex: 1 1 280px; min-width: 0; }
   .quote-label {
     font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: .06em;
@@ -448,6 +542,7 @@
     font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: .06em;
   }
   .tile .value {
+    font-variant-numeric: tabular-nums;
     font-size: 30px; font-weight: 700; margin-top: 6px;
     letter-spacing: -.015em; line-height: 1.15;
   }
@@ -601,7 +696,7 @@
   .acctbtn {
     appearance: none; font: inherit; font-size: 12px; font-weight: 600;
     color: var(--text-2); background: var(--surface);
-    border: 1px solid var(--line-solid); border-radius: 999px;
+    border: 1px solid var(--line-solid); border-radius: 3px;
     padding: 5px 12px; cursor: pointer; white-space: nowrap;
     min-height: 30px;
   }
@@ -619,7 +714,7 @@
   @media (max-width: 720px) { .acctmail { display: none; } }
   /* さらに狭いと1行に収まらないので、アカウント欄だけ下の段へ回す */
   @media (max-width: 620px) {
-    .topbar { flex-wrap: wrap; row-gap: 8px; border-radius: 22px; }
+    .topbar { flex-wrap: wrap; row-gap: 8px; border-radius: 3px; }
     .account { width: 100%; justify-content: flex-end; }
   }
   @media (max-width: 420px) {
@@ -646,7 +741,7 @@
   .histitem {
     display: flex; align-items: stretch;
     background: var(--surface); border: 1px solid var(--line-solid);
-    border-radius: 999px; overflow: hidden;
+    border-radius: 3px; overflow: hidden;
   }
   .histitem:hover { border-color: var(--accent); }
   .histitem button {
@@ -723,23 +818,6 @@
     color: var(--muted); font-size: 20px; line-height: 1; padding: 6px 9px;
   }
   .modal .close:hover { color: var(--text); }
-  .topbar { border-radius: 0; }
-  .board-row:last-child { border-bottom: 0; }
-  .board-row:hover .board-name { text-decoration: underline; text-underline-offset: 3px; }
-  .themetoggle, .themetoggle button, .acctbtn { border-radius: 3px; }
-  .brand .bname { font-family: inherit; font-size: 19px; }
-  .brand .mark rect { fill: var(--accent); }
-  .brand .bsub { letter-spacing: .04em; }
-  .tile .value, .quote-price { font-variant-numeric: tabular-nums; }
-  .tiles { gap: 0; border-block: 1px solid var(--axis); }
-  .tile { border: 0; border-radius: 0; border-inline-start: 1px solid var(--line-solid); background: transparent; }
-  .tile:first-child { border-inline-start: 0; }
-  .sitefoot { margin-top: 16px; }
-  @media (max-width: 600px) {
-    .tiles { grid-template-columns: 1fr; }
-    .tile { border-inline-start: 0; border-bottom: 1px solid var(--line-solid); padding: 14px 4px; }
-    .tile:last-child { border-bottom: 0; }
-  }
 </style>
 </head>
 <body>
@@ -785,61 +863,46 @@
 
   <div class="hero">
     <div>
-      <h1>信用残・信用倍率</h1>
+      <p class="eyebrow" lang="en">Margin Balance Watch</p>
+      <h1>信用の偏りを、<br>ひと目で。</h1>
+      <p class="herolead">銘柄ごとの買い残、売り残、信用倍率。前週からの変化を、株価と並べて確認できます。</p>
       <form class="searchbox" id="searchForm" role="search">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
         <label class="visually-hidden" for="searchInput">銘柄コードまたは銘柄名</label>
-        <input id="searchInput" type="search" name="q" enterkeyhint="search" placeholder="銘柄コード・銘柄名" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <input id="searchInput" type="search" name="q" enterkeyhint="search"
+               placeholder="銘柄コード・銘柄名"
+               autocomplete="off" autocapitalize="off" spellcheck="false">
         <button type="submit">検索</button>
       </form>
-    </div>
-    <div class="market-grid">
-      <section class="featured" aria-labelledby="featuredName">
-        <div class="featured-head"><div><p class="market-code">7203</p><h2 id="featuredName">トヨタ自動車</h2></div>
-          <a href="?code=7203" aria-label="トヨタ自動車の詳細を見る">銘柄詳細 ↗</a>
-        </div>
-        <p class="featured-value"><span id="featureRatio">—</span><small>倍</small></p>
-        <p class="featured-label">信用倍率 <span id="featureDate"></span></p>
-        <div id="featurePlot" class="feature-plot" aria-label="信用倍率の週次推移"><p class="plot-status">週次データを読み込み中…</p></div>
-      </section>
-    <section class="board" aria-labelledby="boardTitle">
-      <h2 id="boardTitle">銘柄一覧</h2>
-      <div class="board-labels" aria-hidden="true"><span>銘柄 / コード・基準日</span><span>信用倍率</span><span>直近8週</span></div>
-      <div id="quickPicks">
-        <button type="button" class="board-row" data-code="7203">
-          <span><span class="board-name">トヨタ自動車</span><span class="board-code">7203</span></span>
-          <span class="board-value">—</span><span class="board-trend" aria-hidden="true">—</span><span class="board-arrow" aria-hidden="true">›</span>
-        </button>
-        <button type="button" class="board-row" data-code="6758">
-          <span><span class="board-name">ソニーグループ</span><span class="board-code">6758</span></span>
-          <span class="board-value">—</span><span class="board-trend" aria-hidden="true">—</span><span class="board-arrow" aria-hidden="true">›</span>
-        </button>
-        <button type="button" class="board-row" data-code="8306">
-          <span><span class="board-name">三菱UFJ</span><span class="board-code">8306</span></span>
-          <span class="board-value">—</span><span class="board-trend" aria-hidden="true">—</span><span class="board-arrow" aria-hidden="true">›</span>
-        </button>
-        <button type="button" class="board-row" data-code="7974">
-          <span><span class="board-name">任天堂</span><span class="board-code">7974</span></span>
-          <span class="board-value">—</span><span class="board-trend" aria-hidden="true">—</span><span class="board-arrow" aria-hidden="true">›</span>
-        </button>
-        <button type="button" class="board-row" data-code="285A">
-          <span><span class="board-name">キオクシア</span><span class="board-code">285A</span></span>
-          <span class="board-value">—</span><span class="board-trend" aria-hidden="true">—</span><span class="board-arrow" aria-hidden="true">›</span>
-        </button>
+      <div class="quickpicks" id="quickPicks">
+        <span class="quicklabel">銘柄例</span>
+        <button type="button" data-code="7203">トヨタ自動車</button>
+        <button type="button" data-code="6758">ソニーグループ</button>
+        <button type="button" data-code="8306">三菱UFJ</button>
+        <button type="button" data-code="7974">任天堂</button>
+        <button type="button" data-code="285A">キオクシア</button>
       </div>
-
-    </section>
+      <p class="hint" id="searchHint">信用残は週1回、東証の発表に合わせて更新します。</p>
     </div>
-    <p class="hint" id="searchHint">信用残は週次更新（毎週第2営業日ごろ）</p>
+    <figure class="prisms" aria-hidden="true">
+      <img src="./icons/margin-bars.webp" width="640" height="640" alt="">
+    </figure>
   </div>
 
-  <details class="reading">
-    <summary>信用残の読み方</summary>
-    <dl>
-      <div><dt>信用買い残・売り残</dt><dd>信用取引で買った株数、売った株数のうち、まだ決済されていない分です。</dd></div>
-      <div><dt>信用倍率</dt><dd>買い残を売り残で割った値です。1倍なら、買い残と売り残が同じ株数です。</dd></div>
-      <div><dt>前週比</dt><dd>前の週と比べた残高の増減です。銘柄の詳細では、株数と変化率を確認できます。</dd></div>
-    </dl>
-  </details>
+  <section class="features" aria-label="表示できる内容">
+    <article class="feature">
+      <h2>信用倍率</h2>
+      <p>買い残を売り残で割った倍率と前週差を確認できます。</p>
+    </article>
+    <article class="feature">
+      <h2>週ごとの変化</h2>
+      <p>買い残・売り残の増減を、株数と割合の両方で確認できます。</p>
+    </article>
+    <article class="feature">
+      <h2>株価との推移</h2>
+      <p>信用残と株価の動きを、同じ週の並びでグラフと表で比べられます。</p>
+    </article>
+  </section>
 
   <!-- 検索履歴 (ログイン中のみ)。表示した銘柄をアカウントに保存して呼び出せる -->
   <section class="histpanel" id="histPanel">
@@ -1195,7 +1258,7 @@ function showResult(data) {
 
   $("result").style.display = "block";
   renderChart(data.rows.slice(0, CHART_WEEKS));
-
+  armReveal($("result"));
 
   // ログイン中なら、見た銘柄をアカウントの検索履歴に残す
   recordSearch(data.code, data.name);
@@ -1574,6 +1637,29 @@ window.addEventListener("resize", () => {
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
   if (chartRows && currentTheme() === "auto") renderChart(chartRows);
 });
+
+/* ---- スクロールで順に表示 ---- */
+const REVEAL_TARGETS = ".quote, .earnings, .tile, .rangecard, .chart-section, .history, .disclaimer, .feature";
+const revealObserver =
+  "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? new IntersectionObserver((entries, obs) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add("in");
+          obs.unobserve(e.target);
+        }
+      }, { rootMargin: "0px 0px -6% 0px" })
+    : null;
+
+function armReveal(root) {
+  if (!revealObserver) return;
+  root.querySelectorAll(REVEAL_TARGETS).forEach((el, i) => {
+    el.classList.remove("in");
+    el.classList.add("reveal");
+    el.style.setProperty("--d", Math.min(i, 5) * 60 + "ms");
+    revealObserver.observe(el);
+  });
+}
 
 /* ---- データ取得元の決定 ----
    1. localhost で server.js が動いている        → 同一オリジンの /api/...
@@ -2089,74 +2175,8 @@ $("quickPicks").addEventListener("click", (ev) => {
   loadMargin(btn.dataset.code);
 });
 
-// 保存済みの週次データを表示する。欠測週では線を切る。
-function renderFeaturedChart(rows) {
-  const latest = rows[0];
-  $("featureRatio").textContent = Number.isFinite(latest.ratio) ? latest.ratio.toFixed(2) : "—";
-  $("featureDate").textContent = latest.date + " 時点";
-  const series = rows.slice(0, 26).reverse();
-  const values = series.map(row => row.ratio).filter(Number.isFinite);
-  if (series.length < 2 || !values.length) {
-    $("featurePlot").textContent = "推移を表示するためのデータが足りません。";
-    return;
-  }
+armReveal(document.querySelector(".features"));
 
-  const ceiling = Math.max(1, Math.ceil(Math.max(...values) / 2) * 2);
-  const left = 38, right = 510, top = 12, bottom = 157;
-  const y = value => bottom - value / ceiling * (bottom - top);
-  const x = i => left + i / (series.length - 1) * (right - left);
-  const path = series.map((row, i) => {
-    if (!Number.isFinite(row.ratio)) return "";
-    const op = i && Number.isFinite(series[i - 1].ratio) ? "L" : "M";
-    return op + x(i) + " " + y(row.ratio);
-  }).join(" ");
-  const grid = [ceiling, ceiling / 2, 0].map(tick =>
-    `<path class="plot-grid" d="M ${left} ${y(tick)} H ${right}"/><text x="0" y="${y(tick) + 4}">${tick}倍</text>`
-  ).join("");
-  const lastPoint = Number.isFinite(latest.ratio)
-    ? `<circle cx="${right}" cy="${y(latest.ratio)}" r="4" fill="currentColor"/>` : "";
-  $("featurePlot").innerHTML = `<svg viewBox="0 0 520 185" role="img" aria-label="トヨタ自動車の信用倍率、直近${series.length}週">
-    ${grid}<path class="plot-line" d="${path}"/>${lastPoint}
-    <text x="${left}" y="182">${esc(series[0].date)}</text><text x="${right}" y="182" text-anchor="end">${esc(latest.date)}</text></svg>`;
-}
-
-async function fillBoardRow(button) {
-  const code = button.dataset.code;
-  const response = await fetch("./data/" + encodeURIComponent(code) + ".json");
-  if (!response.ok) throw new Error("週次データを取得できませんでした");
-  const { rows } = await response.json();
-  if (!Array.isArray(rows) || !rows.length) throw new Error("週次データがありません");
-  const latest = rows[0];
-  if (code === "7203") renderFeaturedChart(rows);
-  const value = button.querySelector(".board-value");
-  if (Number.isFinite(latest.ratio)) {
-    value.textContent = latest.ratio.toFixed(2);
-    const unit = document.createElement("small");
-    unit.textContent = " 倍";
-    value.append(unit);
-  }
-  button.querySelector(".board-code").textContent = code + " · " + latest.date;
-  const series = rows.slice(0, 8).reverse().map(row => row.ratio);
-  const valid = series.filter(Number.isFinite);
-  if (valid.length < 2) return;
-  const low = Math.min(...valid), high = Math.max(...valid);
-  const path = series.map((v, i) => {
-    if (!Number.isFinite(v)) return "";
-    const x = 2 + 72 * i / (series.length - 1);
-    const y = high === low ? 14 : 24 - 20 * (v - low) / (high - low);
-    return (i && Number.isFinite(series[i - 1]) ? "L" : "M") + x + " " + y;
-  }).join(" ");
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("viewBox", "0 0 76 28");
-  const line = document.createElementNS(ns, "path");
-  line.setAttribute("d", path);
-  line.setAttribute("stroke", "currentColor");
-  line.setAttribute("stroke-width", "1.8");
-  line.setAttribute("fill", "none");
-  svg.append(line);
-  button.querySelector(".board-trend").replaceChildren(svg);
-}
 // サイト更新日 (コードの最終更新)。取得できなければ何も出さない
 fetch("./version.json", { cache: "no-cache" })
   .then((r) => (r.ok ? r.json() : null))
@@ -2174,18 +2194,11 @@ if (initCode && /^[0-9][0-9A-Za-z]{3,4}$/.test(initCode.trim())) {
   const c = initCode.trim().toUpperCase();
   $("searchInput").value = c;
   loadMargin(c);
-} else {
-  document.querySelectorAll(".board-row").forEach(button => {
-    fillBoardRow(button).catch(() => {
-      if (button.dataset.code === "7203") $("featurePlot").textContent = "週次データを取得できませんでした。";
-    });
+} else if (!USE_API) {
+  // API が無い環境では、保存済みの銘柄を最初から一覧表示しておく
+  loadSavedIndex().then((list) => {
+    if (list.length) showCandidates("保存済みの銘柄", list);
   });
-  if (!USE_API) {
-    // API が無い環境では、保存済みの銘柄を最初から一覧表示しておく
-    loadSavedIndex().then((list) => {
-      if (list.length) showCandidates("保存済みの銘柄", list);
-    });
-  }
 }
 </script>
 </body>
