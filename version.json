@@ -1,11 +1,11 @@
 {
   "code": {
-    "updatedAt": "2026-11-11T22:36:13+09:00",
-    "commit": "e5fc0d6",
-    "subject": "docs: improve repository navigation"
+    "updatedAt": "2026-12-03T12:05:40+09:00",
+    "commit": "925a304",
+    "subject": "元の信用残ウォッチの意匠を生かし、直線的な検索画面とガラスの立体グラフに刷新"
   },
   "data": {
-    "fetchedAt": "2026-12-02T22:24:09.107Z",
+    "fetchedAt": "2026-12-04T01:45:01.205Z",
     "latestMarginWeek": "2026/11/27",
     "stockCount": 21
   }
