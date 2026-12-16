@@ -26,8 +26,10 @@ const routes = {
   "/api/auth": require("./api/auth"),
 };
 
-// .data/ と .env は配信しない (利用者のパスワードハッシュや SMTP のパスワードが入る)
-const HIDDEN = [".data", ".env", ".git"];
+// . で始まるファイル・フォルダは配信しない。.data/ (利用者のパスワードハッシュ)、
+// .env / .env.local など (SMTP のパスワード)、.git/ などが入る。
+// 名前を列挙すると .env.local のような派生を取りこぼすため、まとめて断る。
+const isHiddenSegment = (s) => s.startsWith(".");
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -57,7 +59,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(403);
       return res.end("Forbidden");
     }
-    if (segments.some((s) => HIDDEN.includes(s.toLowerCase()))) {
+    if (segments.some(isHiddenSegment)) {
       res.writeHead(403);
       return res.end("Forbidden");
     }

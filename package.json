@@ -7,7 +7,8 @@
     "start": "node server.js",
     "update-data": "node scripts/update-data.js",
     "build-seo": "node scripts/build-seo.js",
-    "build-version": "node scripts/build-version.js"
+    "build-version": "node scripts/build-version.js",
+    "test": "node --test"
   },
   "engines": {
     "node": "22.x"

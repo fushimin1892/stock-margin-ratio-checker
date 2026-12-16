@@ -9,6 +9,7 @@
 const fs = require("fs");
 const path = require("path");
 const { execSync } = require("child_process");
+const { dateKey } = require("../lib/kabu");
 
 const ROOT = path.join(__dirname, "..");
 const OUT = path.join(ROOT, "version.json");
@@ -58,14 +59,14 @@ function savedStockCount() {
 }
 
 // 信用残データそのものの最新週 (申込日)
-function latestMarginDate() {
+function latestMarginDate(dir = path.join(ROOT, "data")) {
   try {
-    const dir = path.join(ROOT, "data");
     let latest = null;
     for (const f of fs.readdirSync(dir).filter((f) => /^[0-9A-Z]{4,5}\.json$/.test(f))) {
       const j = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
       const d = j.rows && j.rows[0] && j.rows[0].date;
-      if (d && (!latest || d > latest)) latest = d;
+      // "2026/12/4" と "2026/12/11" は文字列で比べると逆になるため、数値に直して比べる
+      if (d && (!latest || dateKey(d) > dateKey(latest))) latest = d;
     }
     return latest;
   } catch (e) {
@@ -103,4 +104,6 @@ function main() {
   console.log(`  最新週    : ${info.data.latestMarginWeek || "不明"} / ${info.data.stockCount} 銘柄`);
 }
 
-main();
+if (require.main === module) main();
+
+module.exports = { latestMarginDate };
