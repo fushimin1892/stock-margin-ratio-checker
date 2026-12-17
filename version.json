@@ -1,8 +1,8 @@
 {
   "code": {
-    "updatedAt": "2026-12-16T22:13:30+00:00",
-    "commit": "558bd32",
-    "subject": "fix: ローカルサーバーのドットファイル配信と latestMarginWeek の判定を修正"
+    "updatedAt": "2026-12-17T13:43:57+09:00",
+    "commit": "5d7ed63",
+    "subject": "画面の API の接続先を Vercel から Oracle Cloud に切り替える"
   },
   "data": {
     "fetchedAt": "2026-12-02T22:24:09.107Z",
