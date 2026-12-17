@@ -65,7 +65,7 @@ API が落ちていても保存済みデータに自動でフォールバック�
 
 `main` に push すると、仮想マシンが 10 分以内に自動で取り込みます。
 
-別の環境に置き直す場合は、`KABU_PRODUCTION=1` を付けて `node server.js` を動かし、HTTPS の URL を `js/config.js` の `KABU_API_BASE` と `index.html`（CSP の `connect-src` と `preconnect`）に設定してください。`api/` と `vercel.json` は Vercel でもそのまま動きます。
+別の環境に置き直す場合は、`KABU_PRODUCTION=1` を付けて `node server.js` を動かし、HTTPS の URL を `js/config.js` の `KABU_API_BASE` と `index.html`（CSP の `connect-src` と `preconnect`）に設定してください。
 
 ## アカウント(新規登録・ログイン・検索履歴)
 
