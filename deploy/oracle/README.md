@@ -10,3 +10,5 @@
 - 部品: Node.js と Caddy は週 1 回、公式の配布から更新する（`kabu-runtime.timer`）
 - 様子を見る: `systemctl status kabu caddy`、`journalctl -u kabu -u kabu-deploy -n 50`
 - アカウント機能は、保存先（`KV_REST_API_*`）を設定していないので無効（画面にも出ない）
+
+以前の公開先の `kabu-shinyo-checker.pages.dev`（古い写し）は 2026-12-17 に削除しました。画面の公開先は GitHub Pages だけです。
