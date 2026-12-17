@@ -29,6 +29,12 @@ kabu.129-221-221-244.sslip.io {
 			header_down Cache-Control "^public, max-age=0, .*$" "public, max-age=0"
 		}
 	}
+	# 仮想マシンが取り込んだ版を外から確かめるため（中身は画面側でも公開しているもの）
+	handle /version.json {
+		root * /opt/kabu/app
+		header Cache-Control no-store
+		file_server
+	}
 	handle {
 		respond "Not Found" 404
 	}
