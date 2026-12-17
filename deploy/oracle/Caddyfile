@@ -39,3 +39,6 @@ kabu.129-221-221-244.sslip.io {
 		respond "Not Found" 404
 	}
 }
+
+# 同じ仮想マシンに置くほかのサイト（それぞれのリポジトリの install.sh が入れる）
+import /etc/caddy/sites/*.caddy
