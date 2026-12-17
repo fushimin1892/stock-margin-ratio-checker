@@ -12,7 +12,7 @@
 //   POST  ?action=history-clear                              全消去
 //
 // ログイン状態は Authorization: Bearer <token> で持つ。
-// 画面(GitHub Pages)と API(Vercel) がドメイン違いなので、Cookie は
+// 画面(GitHub Pages)と API(Oracle Cloud) がドメイン違いなので、Cookie は
 // ブラウザによっては送られない。トークン方式ならその制約を受けない。
 
 const { handlePreflight, isLocalOrigin } = require("../lib/cors");
@@ -35,7 +35,7 @@ function send(res, obj, status = 200) {
 }
 
 function readBody(req) {
-  // Vercel は JSON の本文を先に読んで req.body に入れてくれる
+  // サーバーレス環境 (Vercel など) は JSON の本文を先に読んで req.body に入れてくれる
   if (req.body && typeof req.body === "object") return Promise.resolve(req.body);
   return new Promise((resolve) => {
     let raw = "";

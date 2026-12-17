@@ -13,7 +13,7 @@
   script-src 'self' 'unsafe-inline';
   style-src 'self' 'unsafe-inline';
   img-src 'self' data:;
-  connect-src 'self' https://kabu-shinyo-checker.vercel.app;
+  connect-src 'self' https://kabu.129-221-221-244.sslip.io;
   object-src 'none';
   base-uri 'none';
   form-action 'self'">
@@ -25,8 +25,8 @@
 <meta name="theme-color" content="#f4f0e6" media="(prefers-color-scheme: light)">
 
 <!-- 初回検索は API へ接続するので、その分の接続確立を先に済ませておく -->
-<link rel="preconnect" href="https://kabu-shinyo-checker.vercel.app" crossorigin>
-<link rel="dns-prefetch" href="https://kabu-shinyo-checker.vercel.app">
+<link rel="preconnect" href="https://kabu.129-221-221-244.sslip.io" crossorigin>
+<link rel="dns-prefetch" href="https://kabu.129-221-221-244.sslip.io">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="信用残ウォッチ">
@@ -1863,7 +1863,7 @@ $("candidateList").addEventListener("click", (ev) => {
 });
 
 /* ================= アカウントと検索履歴 =================
-   画面(GitHub Pages)と API(Vercel) はドメインが違うため、Cookie ではなく
+   画面(GitHub Pages)と API(Oracle Cloud) はドメインが違うため、Cookie ではなく
    トークンを localStorage に置いて Authorization ヘッダーで送る。
    別ドメインの Cookie を既定で捨てるブラウザでも同じように動く。 */
 

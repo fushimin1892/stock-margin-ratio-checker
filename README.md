@@ -57,15 +57,15 @@ API が落ちていても保存済みデータに自動でフォールバック�
 
 ### 2. API(デプロイ済み)
 
-`api/` 以下は Vercel の Node.js サーバーレス関数として動いています。
+`api/` 以下は Oracle Cloud の仮想マシンで、`server.js` から動いています（2026-12-17 に Vercel から移しました。仕組みは [deploy/oracle/README.md](deploy/oracle/README.md)）。
 
-- エンドポイント: `https://kabu-shinyo-checker.vercel.app/api/margin?code=7203` / `/api/quote?code=7203` / `/api/search?q=トヨタ`
+- エンドポイント: `https://kabu.129-221-221-244.sslip.io/api/margin?code=7203` / `/api/quote?code=7203` / `/api/search?q=トヨタ`
 - この URL は `js/config.js` の `KABU_API_BASE` に設定済みなので、GitHub Pages の画面から任意の銘柄をその場で取得できます
 - CORS を許可しているため別オリジンから呼べます
 
-`main` に push すると Vercel が自動で再デプロイします。
+`main` に push すると、仮想マシンが 10 分以内に自動で取り込みます。
 
-別の環境に置き直す場合は、[vercel.com/new](https://vercel.com/new) でこのリポジトリを Import → 設定変更なしで Deploy し、発行された**本番URL**を `js/config.js` に設定してください。デプロイごとに発行される `～-<ハッシュ>-<アカウント>.vercel.app` の URL は認証がかかっていて外部から使えないので、短いほうの本番URLを使います。
+別の環境に置き直す場合は、`KABU_PRODUCTION=1` を付けて `node server.js` を動かし、HTTPS の URL を `js/config.js` の `KABU_API_BASE` と `index.html`（CSP の `connect-src` と `preconnect`）に設定してください。`api/` と `vercel.json` は Vercel でもそのまま動きます。
 
 ## アカウント(新規登録・ログイン・検索履歴)
 
@@ -75,13 +75,13 @@ API が落ちていても保存済みデータに自動でフォールバック�
 
 | 用途 | 環境変数 | 未設定のとき |
 |---|---|---|
-| アカウントの保存先 | `KV_REST_API_URL` / `KV_REST_API_TOKEN` | ローカルは `.data/auth.json` に保存して動く。**本番(Vercel)ではアカウント欄を表示しない** |
+| アカウントの保存先 | `KV_REST_API_URL` / `KV_REST_API_TOKEN` | ローカルは `.data/auth.json` に保存して動く。**本番ではアカウント欄を表示しない** |
 | 再設定メールの送信 | `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASS` `SMTP_FROM` | メールを送らず、再設定リンクを画面とサーバーのログに出す(開発用) |
 | メールに載せるサイトURL | `SITE_URL` | GitHub Pages の公開URL。localhost からの操作では自動で localhost になる |
 
-ローカルは `.env.example` を `.env` にコピーして記入します(`.env` は git に入りません)。本番は Vercel の **Settings → Environment Variables** に同じ名前で登録します。
+ローカルは `.env.example` を `.env` にコピーして記入します(`.env` は git に入りません)。本番は仮想マシンの `kabu.service` に環境変数として渡します（git には入れない）。
 
-**1. 保存先(本番では必須)** — サーバーレス関数はファイルに書き込めないため、外部の保存先が要ります。Vercel の **Storage → KV (Upstash Redis)** を作ってこのプロジェクトに接続すると、`KV_REST_API_*` が自動で入ります。Upstash で直接作った場合は `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` でも動きます。
+**1. 保存先(本番では必須)** — 本番の API はファイルに書き込まないため、外部の保存先が要ります。Upstash Redis などの REST API の URL とトークンを `KV_REST_API_*` に設定します。 `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` でも動きます。
 
 **2. メール送信** — SMTP を設定すると実際に送信します。Gmail なら 2段階認証を有効にしたうえで[アプリパスワード](https://myaccount.google.com/apppasswords)を発行し、`SMTP_HOST=smtp.gmail.com` `SMTP_PORT=465` `SMTP_USER=<自分のアドレス>` `SMTP_PASS=<アプリパスワード>` を設定します。**通常のログインパスワードでは送れません。**
 
@@ -146,7 +146,7 @@ API が落ちていても保存済みデータに自動でフォールバック�
 | `lib/store.js` | アカウント情報の保存先(KV / ローカルの `.data/`) |
 | `lib/auth.js` | 登録・ログイン・パスワード再設定・検索履歴 |
 | `lib/mailer.js` | SMTP でのメール送信(標準モジュールのみ) |
-| `api/margin.js` `api/quote.js` `api/search.js` `api/auth.js` | サーバーレス API(Vercel 用) |
+| `api/margin.js` `api/quote.js` `api/search.js` `api/auth.js` | API の処理(`server.js` が呼び出す) |
 | `.env.example` | 環境変数のひな形(`.env` にコピーして使う) |
 | `server.js` | ローカルサーバー(`api/` を呼び出し + 静的配信) |
 | `scripts/update-data.js` | `data/` の一括更新と `data/index.json` の生成 |

@@ -5,11 +5,17 @@
 		output stderr
 		exclude http.log.error http.handlers.reverse_proxy http.stdlib
 	}
+	servers {
+		# HTTP/3 (UDP) は開けていないので案内しない
+		protocols h1 h2
+	}
 }
 
 kabu.129-221-221-244.sslip.io {
 	header {
 		-Server
+		?X-Content-Type-Options nosniff
+		?Referrer-Policy strict-origin-when-cross-origin
 		Strict-Transport-Security "max-age=63072000"
 		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 	}
@@ -24,7 +30,6 @@ kabu.129-221-221-244.sslip.io {
 		}
 	}
 	handle {
-		header X-Content-Type-Options nosniff
 		respond "Not Found" 404
 	}
 }
