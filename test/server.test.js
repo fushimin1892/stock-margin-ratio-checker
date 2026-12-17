@@ -63,7 +63,7 @@ test("公開用の設定ではアカウント機能を出さず、壊れた URL 
   t.after(() => child.kill());
   const base = `http://127.0.0.1:${port}`;
   for (let i = 0; i < 50; i++) {
-    try { await fetch(base + "/version.json"); break; } catch (e) { await new Promise((r) => setTimeout(r, 100)); }
+    try { await fetch(base + "/api/margin?code=x"); break; } catch (e) { await new Promise((r) => setTimeout(r, 100)); }
   }
   const me = await fetch(base + "/api/auth?action=me");
   assert.strictEqual(me.status, 503);
@@ -72,5 +72,18 @@ test("公開用の設定ではアカウント機能を出さず、壊れた URL 
   await new Promise((resolve, reject) => {
     require("http").get({ host: "127.0.0.1", port, path: "//" }, (res) => { res.resume(); res.on("end", resolve); }).on("error", reject);
   });
-  assert.strictEqual((await fetch(base + "/version.json")).status, 200);
+  assert.strictEqual((await fetch(base + "/api/margin?code=x")).status, 400);
+
+  // 入口 (Caddy) は /api/* をそのまま渡すので、プログラムの中身を配信してはいけない
+  for (const p of ["/api/auth.js", "/api/margin.js", "/api/%2e%2e/lib/auth.js", "/lib/auth.js", "/server.js", "/version.json"]) {
+    const body = await new Promise((resolve, reject) => {
+      require("http").get({ host: "127.0.0.1", port, path: p }, (res) => {
+        let b = "";
+        res.on("data", (c) => (b += c));
+        res.on("end", () => resolve({ status: res.statusCode, b }));
+      }).on("error", reject);
+    });
+    assert.strictEqual(body.status, 404, `${p} が配信された`);
+    assert.ok(!body.b.includes("require("), `${p} の中身が漏れた`);
+  }
 });

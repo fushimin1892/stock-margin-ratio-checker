@@ -18,6 +18,7 @@ try {
 
 const PORT = Number(process.env.PORT) || 3690;
 const ROOT = __dirname;
+const IS_PRODUCTION = Boolean(process.env.KABU_PRODUCTION);
 
 const routes = {
   "/api/margin": require("./api/margin"),
@@ -52,7 +53,15 @@ const server = http.createServer(async (req, res) => {
     const handler = routes[u.pathname];
     if (handler) return await handler(req, res);
 
-    // 静的ファイル配信
+    // 公開用 (KABU_PRODUCTION) では API だけを返し、ファイルは配らない。
+    // 入口の Caddy は /api/* をここへ渡すため、配信すると /api/auth.js のような
+    // プログラムの中身が外から読めてしまう (画面は GitHub Pages が配る)。
+    if (IS_PRODUCTION) {
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+      return res.end("Not Found");
+    }
+
+    // 静的ファイル配信 (ローカルでの確認用)
     let filePath = u.pathname === "/" ? "/index.html" : decodeURIComponent(u.pathname);
     const segments = filePath.split(/[\\/]+/).filter(Boolean);
     filePath = path.normalize(path.join(ROOT, filePath));

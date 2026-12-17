@@ -11,6 +11,12 @@
 
 ---
 
+## 2026-12-18
+
+### 月次点検での修正
+- **本番の API で `/api/auth.js` などプログラムの中身が読めた問題を修正**。入口 (Caddy) は `/api/` で始まる URL をすべて `server.js` に渡すが、`server.js` は API 以外の URL でもファイルを配信していたため、`/api/margin.js` のようなファイルがそのまま返っていた。公開用の設定 (`KABU_PRODUCTION`) では API 以外を 404 にする。ローカルでの配信は従来どおり
+- 上を確かめるテストを `test/server.test.js` に追加
+
 ## 2026-12-17
 
 ### API を Oracle Cloud へ移動
