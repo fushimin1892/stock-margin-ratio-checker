@@ -45,9 +45,10 @@ const MIME = {
 };
 
 const server = http.createServer(async (req, res) => {
-  const u = new URL(req.url, `http://localhost:${PORT}`);
-
   try {
+    // "//" のような壊れた URL でサーバーごと止まらないよう、try の中で読む
+    const u = new URL(req.url, `http://localhost:${PORT}`);
+
     const handler = routes[u.pathname];
     if (handler) return await handler(req, res);
 

@@ -1,0 +1,33 @@
+[Unit]
+Description=Kabu margin API (shinyo-zan watch)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=kabu
+Group=kabu
+WorkingDirectory=/opt/kabu/app
+ExecStart=/usr/local/bin/node /opt/kabu/app/server.js
+Environment=NODE_ENV=production
+Environment=PORT=3690
+# 公開用の動き（ファイルに保存しない・保存先が無ければアカウント機能を出さない）
+Environment=KABU_PRODUCTION=1
+Restart=always
+RestartSec=3
+MemoryMax=512M
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

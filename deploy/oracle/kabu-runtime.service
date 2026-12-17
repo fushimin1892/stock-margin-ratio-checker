@@ -1,0 +1,7 @@
+[Unit]
+Description=Kabu: update Node.js and Caddy
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/kabu/kabu-runtime.sh

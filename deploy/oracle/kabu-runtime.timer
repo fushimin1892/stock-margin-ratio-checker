@@ -1,0 +1,10 @@
+[Unit]
+Description=Kabu: update Node.js and Caddy weekly
+
+[Timer]
+OnCalendar=Sat 19:00
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

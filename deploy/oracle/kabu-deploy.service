@@ -1,0 +1,7 @@
+[Unit]
+Description=Kabu: take the latest main from GitHub
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/kabu/kabu-deploy.sh

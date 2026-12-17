@@ -52,3 +52,25 @@ test("ドットファイルは 403 で断り、通常のファイルは配信す
   const ok = await fetch(`http://127.0.0.1:${PORT}/version.json`);
   assert.strictEqual(ok.status, 200);
 });
+
+test("公開用の設定ではアカウント機能を出さず、壊れた URL でも止まらない", async (t) => {
+  const port = PORT + 100;
+  const child = spawn(process.execPath, ["server.js"], {
+    cwd: ROOT,
+    env: { ...process.env, PORT: String(port), KABU_PRODUCTION: "1", KV_REST_API_URL: "", UPSTASH_REDIS_REST_URL: "" },
+    stdio: "ignore",
+  });
+  t.after(() => child.kill());
+  const base = `http://127.0.0.1:${port}`;
+  for (let i = 0; i < 50; i++) {
+    try { await fetch(base + "/version.json"); break; } catch (e) { await new Promise((r) => setTimeout(r, 100)); }
+  }
+  const me = await fetch(base + "/api/auth?action=me");
+  assert.strictEqual(me.status, 503);
+  assert.strictEqual((await me.json()).unavailable, true);
+
+  await new Promise((resolve, reject) => {
+    require("http").get({ host: "127.0.0.1", port, path: "//" }, (res) => { res.resume(); res.on("end", resolve); }).on("error", reject);
+  });
+  assert.strictEqual((await fetch(base + "/version.json")).status, 200);
+});

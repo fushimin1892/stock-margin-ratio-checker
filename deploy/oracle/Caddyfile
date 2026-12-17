@@ -1,0 +1,30 @@
+# 信用残ウォッチの API の入り口。/api/ だけを server.js へ渡し、ほかは 404 にする（画面は GitHub Pages が配る）
+{
+	# 利用者の IP などを残さない（アクセスの記録は既定で無し。中継の失敗の記録も捨てる）
+	log default {
+		output stderr
+		exclude http.log.error http.handlers.reverse_proxy http.stdlib
+	}
+}
+
+kabu.129-221-221-244.sslip.io {
+	header {
+		-Server
+		Strict-Transport-Security "max-age=63072000"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+	}
+	handle /api/* {
+		request_body {
+			max_size 100KB
+		}
+		reverse_proxy 127.0.0.1:3690 {
+			# s-maxage などは CDN 向けの指定。ここには CDN が無く、ブラウザに渡すと古い値を
+			# 最大 7 日使い回すので、Vercel と同じく取り除く（取得元を守るのは server.js の中のキャッシュ）
+			header_down Cache-Control "^public, max-age=0, .*$" "public, max-age=0"
+		}
+	}
+	handle {
+		header X-Content-Type-Options nosniff
+		respond "Not Found" 404
+	}
+}
