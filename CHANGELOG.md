@@ -22,6 +22,7 @@
 ### API を Oracle Cloud へ移動
 - API の置き場所を Vercel から Oracle Cloud の仮想マシンに変えた。機能・画面の URL・表示は同じ。配置の仕組みは `deploy/oracle/`
 - 使わなくなった Vercel のプロジェクトと `vercel.json` を削除
+- 本番 API を GitHub Actions から確かめる `API check`（`scripts/api-check.js`）を追加。クラウドの月次点検は API に直接つなげないため、この結果を読む
 - 壊れた URL を受け取るとサーバーが止まることがあった問題を修正し、テストを追加
 - 常駐で動かしても、取得結果のキャッシュが増え続けないように件数の上限を付けた
 

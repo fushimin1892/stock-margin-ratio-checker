@@ -1,0 +1,30 @@
+# 本番 API（Oracle Cloud の仮想マシン）の確認。結果は実行の概要（Summary）に表で残る。
+# クラウドの月次点検はこの API に直接つなげないので、これを動かして結果を読む。
+name: API check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 3 * * 4"   # 木 12:30 (JST)。週次更新のあと
+  push:
+    branches: [main]
+    paths: ["api/**", "lib/**", "server.js", "deploy/**", "scripts/api-check.js"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: api-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: 本番 API を確かめる
+        run: node scripts/api-check.js

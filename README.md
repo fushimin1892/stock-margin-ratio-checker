@@ -59,6 +59,8 @@ API が落ちていても保存済みデータに自動でフォールバック�
 
 `api/` 以下は Oracle Cloud の仮想マシンで、`server.js` から動いています（2026-12-17 に Vercel から移しました。仕組みは [deploy/oracle/README.md](deploy/oracle/README.md)）。
 
+本番 API の動作は GitHub Actions の「API check」（`.github/workflows/api-check.yml`）で確かめられます（手動・毎週木曜・API の変更時）。結果は実行の Summary に表で出ます。
+
 - エンドポイント: `https://kabu.129-221-221-244.sslip.io/api/margin?code=7203` / `/api/quote?code=7203` / `/api/search?q=トヨタ`
 - この URL は `js/config.js` の `KABU_API_BASE` に設定済みなので、GitHub Pages の画面から任意の銘柄をその場で取得できます
 - CORS を許可しているため別オリジンから呼べます
