@@ -5,8 +5,8 @@
     "subject": "本番 API を GitHub Actions から確かめる API check を加える"
   },
   "data": {
-    "fetchedAt": "2026-12-17T07:04:01.331Z",
-    "latestMarginWeek": "2026/12/11",
+    "fetchedAt": "2026-12-23T07:04:04.063Z",
+    "latestMarginWeek": "2026/12/18",
     "stockCount": 21
   }
 }
